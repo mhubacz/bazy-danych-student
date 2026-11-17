@@ -18,7 +18,7 @@ Użycie: ./lab <polecenie> [numer]
   logs N          pokaż logi (Ctrl+C kończy)
   status          pokaż działające kontenery
   clean [-y]      usuń kontenery i dane wszystkich laboratoriów; obrazy baz zostają (-y: bez pytania)
-  site            otwórz stronę z instrukcjami w przeglądarce
+  site [--lokalnie]  otwórz stronę z instrukcjami (online; --lokalnie: kopia z repozytorium)
   update          pobierz najnowsze materiały z repozytorium (git pull)
 
 Przykład:  ./lab up 3   →  baza „Katedra” na PostgreSQL gotowa do pracy
@@ -195,15 +195,22 @@ cmd_clean() {
   echo "Posprzątano. Kontenery: $(docker ps -aq | wc -l), obrazy: $(docker images -q | wc -l) (zostają)."
 }
 
+SITE_URL="https://mhubacz.github.io/bazy-danych-student/"
+
 cmd_site() {
-  local f="$ROOT/docs/index.html"
-  [ -f "$f" ] || die "brak pliku $f"
+  # domyślnie strona online (zawsze aktualna); --lokalnie lub brak sieci: kopia z repozytorium
+  local f="$ROOT/docs/index.html" target="$SITE_URL"
+  if [ "${1:-}" = "--lokalnie" ] || ! curl -fsI --max-time 4 "$SITE_URL" > /dev/null 2>&1; then
+    [ -f "$f" ] || die "brak pliku $f"
+    target="$f"
+    [ "${1:-}" = "--lokalnie" ] || echo "Brak dostępu do $SITE_URL — otwieram kopię lokalną."
+  fi
   if command -v xdg-open > /dev/null 2>&1; then
-    xdg-open "$f" > /dev/null 2>&1 &
+    xdg-open "$target" > /dev/null 2>&1 &
   elif command -v open > /dev/null 2>&1; then
-    open "$f"
+    open "$target"
   else
-    echo "Otwórz w przeglądarce: $f"
+    echo "Otwórz w przeglądarce: $target"
   fi
 }
 
@@ -228,7 +235,7 @@ case "${1:-help}" in
   logs)   cmd_logs "${2:-}" ;;
   status) cmd_status ;;
   clean)  shift; cmd_clean "$@" ;;
-  site)   cmd_site ;;
+  site)   cmd_site "${2:-}" ;;
   update) cmd_update "${2:-}" ;;
   help|-h|--help) usage ;;
   *) usage; exit 1 ;;

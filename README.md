@@ -16,11 +16,8 @@ git clone https://github.com/mhubacz/bazy-danych-student.git ~/bazy-danych-stude
 cd ~/bazy-danych-student
 ```
 
-2. **Otwórz instrukcje** i wykonuj tę, którą wskaże prowadzący — każda instrukcja sama mówi, jak uruchomić potrzebną bazę:
-
-```
-./lab site
-```
+2. **Otwórz instrukcje** w przeglądarce: **https://mhubacz.github.io/bazy-danych-student/** (albo poleceniem `./lab site`).
+   Wykonuj tę, którą wskaże prowadzący — każda instrukcja sama mówi, jak uruchomić potrzebną bazę.
 
 Pod zadaniami wpisujesz swoje rozwiązania, a na końcu generujesz sprawozdanie w PDF.
 
@@ -31,7 +28,7 @@ W Windows PowerShell pobranie materiałów i otwarcie instrukcji wygląda tak:
 Remove-Item -Recurse -Force "$HOME\bazy-danych-student" -ErrorAction SilentlyContinue
 git clone https://github.com/mhubacz/bazy-danych-student.git "$HOME\bazy-danych-student"
 cd "$HOME\bazy-danych-student"
-start docs\index.html
+start https://mhubacz.github.io/bazy-danych-student/
 ```
 
 ## Koniec zajęć
@@ -57,7 +54,7 @@ start docs\index.html
 
 | Polecenie | Co robi |
 |---|---|
-| `./lab site` | otwiera stronę z instrukcjami w przeglądarce |
+| `./lab site` | otwiera stronę z instrukcjami ([online](https://mhubacz.github.io/bazy-danych-student/); bez sieci — kopię z repozytorium) |
 | `./lab list` | lista laboratoriów |
 | `./lab up N` | uruchamia bazę laboratorium N (zatrzymuje inne) |
 | `./lab shell N` | konsola SQL w kontenerze |

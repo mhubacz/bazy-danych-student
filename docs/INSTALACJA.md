@@ -23,11 +23,8 @@ cd "$HOME\bazy-danych-student"
 
 Jeśli prowadzący udostępnił paczkę ZIP — rozpakuj ją i wejdź do katalogu.
 
-5. **Instrukcje:** otwórz stronę z instrukcjami w przeglądarce (PowerShell, w katalogu repozytorium):
-
-```
-start docs\index.html
-```
+5. **Instrukcje:** otwórz w przeglądarce stronę https://mhubacz.github.io/bazy-danych-student/
+   (bez dostępu do sieci: plik `docs\index.html` w katalogu repozytorium).
 
 6. **Test:** w PowerShell, w katalogu repozytorium:
 
